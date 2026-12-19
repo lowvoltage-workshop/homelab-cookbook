@@ -1,4 +1,4 @@
-<img src="../assets/btb-logo.png" alt="BlueTECHBureau" width="56" align="right">
+<img src="../../assets/btb-logo.png" alt="BlueTECHBureau" width="56" align="right">
 
 # 05 - Barge-in and a "heard you" ding (Linux Voice Assistant)
 

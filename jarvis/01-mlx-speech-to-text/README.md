@@ -1,4 +1,4 @@
-<img src="../assets/btb-logo.png" alt="BlueTECHBureau" width="56" align="right">
+<img src="../../assets/btb-logo.png" alt="BlueTECHBureau" width="56" align="right">
 
 # 01 - Fast speech-to-text on an Apple Silicon Mac (MLX Whisper)
 

@@ -1,4 +1,4 @@
-<img src="../assets/btb-logo.png" alt="BlueTECHBureau" width="56" align="right">
+<img src="../../assets/btb-logo.png" alt="BlueTECHBureau" width="56" align="right">
 
 # 02 - Volume 1 to 10 by voice
 

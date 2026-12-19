@@ -1,4 +1,4 @@
-<img src="../assets/btb-logo.png" alt="BlueTECHBureau" width="56" align="right">
+<img src="../../assets/btb-logo.png" alt="BlueTECHBureau" width="56" align="right">
 
 # 03 - "Bedroom off": everything in the room, except the Christmas lights
 
