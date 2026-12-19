@@ -1,0 +1,47 @@
+# Jarvis room off - everything in an area except Christmas lights and things that must stay on.
+# (c) 2026 BlueTECHBureau - Pol Hayes. MIT licence.
+# Edit the tvs / speakers / heaters maps for your house; areas and groups are found automatically.
+jarvis_room_off:
+  alias: Jarvis room off (everything but Christmas)
+  mode: parallel
+  max: 5
+  fields:
+    room:
+      description: area id, e.g. bedroom | living_room | kitchen
+  sequence:
+    - variables:
+        rm: "{{ room | default('', true) | lower | replace(' ', '_') }}"
+        # never touched: Christmas, sleep/power plugs for computers, camera + assistant settings
+        keep_re: "christmas|xmas|bubble|sleep|_child_lock|_overcharge|status_light|infrared|_audio|recording|motion|privacy|mute|thinking|timer|pairing"
+        group_members: "{{ state_attr('group.' ~ rm ~ '_lights', 'entity_id') or [] }}"
+        lights: "{{ (area_entities(rm) | select('match', 'light\\.') | list + group_members | select('match', 'light\\.') | list) | reject('search', keep_re) | unique | list }}"
+        switches: "{{ (group_members | select('match', 'switch\\.') | list + area_entities(rm) | select('match', 'switch\\..*_switch_1$') | list) | reject('search', keep_re) | unique | list }}"
+        tvs: "{{ {'living_room': ['media_player.living_room_tv'], 'bedroom': ['media_player.bedroom_tv']}.get(rm, []) }}"
+        speakers: "{{ {'living_room': ['media_player.living_room_speaker'], 'bedroom': ['media_player.bedroom_speaker']}.get(rm, []) }}"
+        heaters: "{{ {'living_room': ['climate.living_room_heater']}.get(rm, []) }}"
+    - parallel:
+        - if: "{{ lights | count > 0 }}"
+          then:
+            - action: light.turn_off
+              target: { entity_id: "{{ lights }}" }
+              continue_on_error: true
+        - if: "{{ switches | count > 0 }}"
+          then:
+            - action: switch.turn_off
+              target: { entity_id: "{{ switches }}" }
+              continue_on_error: true
+        - if: "{{ tvs | count > 0 }}"
+          then:
+            - action: media_player.turn_off
+              target: { entity_id: "{{ tvs }}" }
+              continue_on_error: true
+        - if: "{{ speakers | count > 0 }}"
+          then:
+            - action: media_player.media_stop
+              target: { entity_id: "{{ speakers }}" }
+              continue_on_error: true
+        - if: "{{ heaters | count > 0 }}"
+          then:
+            - action: climate.turn_off
+              target: { entity_id: "{{ heaters }}" }
+              continue_on_error: true
