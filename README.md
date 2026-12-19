@@ -23,7 +23,7 @@ Each folder is one problem we hit, what we found, and how we fixed it. Take what
 
 - **Home Assistant OS** with Assist pipelines; "Prefer handling commands locally" ON
 - **Ollama** on an Apple Silicon Mac (M4), model `qwen3:8b`; `nomic-embed-text` for memory
-- **Piper** text-to-speech (a "Jarvis" voice)
+- **Piper** text-to-speech (any Piper voice works; no voice model is included here)
 - **Linux Voice Assistant** (LVA) satellites, wake word "Hey Jarvis" (microWakeWord)
 - Home Assistant Labs **wake word second verification** ("Voice Support" app) on the satellites
 
@@ -37,6 +37,25 @@ so they refuse to apply rather than break something if the code has moved on.
 - **A reply that ends with "?" changes how Home Assistant routes the next turn** - see recipe 04.
 - Everything here **fails safe**: patches back up first, refuse to apply twice, and can be switched off with an
   environment variable.
+
+## Credits, licences and trademarks
+
+This cookbook contains only our own write-ups and code. It does **not** include anyone else's software, models,
+voices or sounds - you install those yourself from their own projects, under their own licences:
+
+- [Home Assistant](https://github.com/home-assistant/core) and
+  [Linux Voice Assistant](https://github.com/OHF-Voice/linux-voice-assistant) - the patch scripts in 04 and 05 change
+  files in your own copy of Linux Voice Assistant; the patched files stay under that project's licence.
+- [Whisper](https://github.com/openai/whisper), [MLX Whisper](https://github.com/ml-explore/mlx-examples),
+  [faster-whisper](https://github.com/SYSTRAN/faster-whisper), [Silero VAD](https://github.com/snakers4/silero-vad),
+  [Wyoming](https://github.com/OHF-Voice/wyoming)
+- [Ollama](https://github.com/ollama/ollama) and the models it downloads (`qwen3:8b`, `nomic-embed-text`) - each
+  model has its own licence; check it before you use one.
+- [Piper](https://github.com/OHF-Voice/piper1-gpl) text-to-speech - check the licence of whichever voice you choose.
+
+"Jarvis" is just the nickname of our home assistant. This project is not affiliated with, endorsed by or connected
+to Marvel, Disney, the Open Home Foundation, Apple, Amazon or any other company. All product names and trademarks
+belong to their owners and are used only to say what the recipes work with.
 
 ---
 © 2026 BlueTECHBureau · Pól Hayes. Released under the MIT licence - see [LICENSE](LICENSE).
